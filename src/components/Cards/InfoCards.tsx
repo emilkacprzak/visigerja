@@ -1,12 +1,9 @@
 import { CalendarDays, Camera, MapPinned } from "lucide-react";
-import { wedding } from "../../data/wedding";
 import { getAppleCalendarUrl, weddingEvent } from "../../lib/eventLinks";
 import Section from "../Shared/Section";
 import InfoCard from "./InfoCard";
 
 export default function InfoCards() {
-  const photosUrl = wedding.photos.uploadUrl || wedding.photos.galleryUrl;
-
   return (
     <Section>
       <div className="grid grid-cols-1 gap-6 py-20 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,10 +26,9 @@ export default function InfoCards() {
 
         <InfoCard
           title="Photos"
-          description="Share your memories"
+          description="See our wedding photos"
           icon={<Camera className="text-stone-700" size={28} strokeWidth={1.75} />}
-          href={photosUrl || undefined}
-          disabled={!photosUrl}
+          href="#gallery"
         />
       </div>
     </Section>

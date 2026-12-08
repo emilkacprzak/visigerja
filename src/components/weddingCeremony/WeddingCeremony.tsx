@@ -8,7 +8,6 @@ import {
   stopAudio,
   stopEasterEgg,
 } from "../../lib/easterEggs";
-import Button from "../Shared/Button";
 import EasterEggOverlay from "../Shared/EasterEggOverlay";
 import Section from "../Shared/Section";
 
@@ -225,17 +224,6 @@ export default function WeddingCeremony() {
             <span className="text-left"><span lang="en" className="block text-xl font-semibold text-stone-900 sm:text-2xl">Watch our wedding</span><span lang="pl" className="mt-1 block text-base text-stone-600 sm:text-lg">Obejrzyj nasz ślub</span></span>
           </a>
         </section>
-
-        <aside className="mx-auto mt-12 max-w-4xl rounded-3xl border border-[#c5a660] bg-[#fffaf0] px-6 py-10 shadow-[0_18px_50px_rgba(185,154,82,0.12)] sm:px-12 sm:py-14" aria-labelledby="photo-request-heading">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#75551e]">A little request from the newlyweds</p>
-          <h3 id="photo-request-heading" className="mt-5 font-serif text-4xl font-medium leading-tight text-stone-900 sm:text-5xl">Please share your wedding photos!</h3>
-          <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-stone-700 sm:text-2xl">Dear guests, we’d love to relive our special day through your eyes. Please upload your photos and videos as soon as you can using the link below — every moment means so much to us.</p>
-          <p className="mt-5 text-lg text-stone-600">With love and thanks, Emil &amp; Karol 🤍</p>
-          <div className="mx-auto mt-8 max-w-sm">
-            <Button href={wedding.photos.uploadUrl} target="_blank" rel="noopener noreferrer" variant="primary">Upload your photos &amp; videos</Button>
-          </div>
-          <p className="mt-4 text-sm text-stone-500">No Dropbox account needed.</p>
-        </aside>
       </div>
       {showSecret && (
         <EasterEggOverlay

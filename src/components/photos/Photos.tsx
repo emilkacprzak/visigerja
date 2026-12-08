@@ -13,6 +13,10 @@ import { requestSecretSelfie } from "../../lib/secretEasterEgg";
 import Button from "../Shared/Button";
 import Section from "../Shared/Section";
 
+const publicPhotos = Array.from({ length: 9 }, (_, index) =>
+  `${import.meta.env.BASE_URL}wedding-gallery/${String(index + 1).padStart(2, "0")}.jpg`,
+);
+
 const PHOTOS_EASTER_EGG_ID = "photos";
 const SHUTTER_AUDIO_URL = `${import.meta.env.BASE_URL}audio/shutter.mp3`;
 
@@ -22,9 +26,6 @@ export default function Photos() {
   const [isTitlePressed, setIsTitlePressed] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
   const [showThumbnail, setShowThumbnail] = useState(false);
-  const galleryUrl = wedding.photos.isEnabled
-    ? wedding.photos.galleryUrl || undefined
-    : undefined;
 
   const resetPhotosSecret = () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
@@ -134,9 +135,6 @@ export default function Photos() {
 
     return () => window.clearTimeout(timer);
   }, [showFlash]);
-  const uploadUrl = wedding.photos.isEnabled
-    ? wedding.photos.uploadUrl || undefined
-    : undefined;
 
   return (
     <Section id="gallery">
@@ -178,8 +176,8 @@ export default function Photos() {
           }
         `}
       </style>
-      <div className="mx-auto flex w-full max-w-[340px] flex-col items-center pb-20 pt-16 text-center">
-        <article className="w-full rounded-3xl border border-stone-200 bg-white/70 p-6 text-center shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center pb-20 pt-16 text-center">
+        <article className="w-full max-w-xl rounded-3xl border border-stone-200 bg-white/70 p-6 text-center shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-xl">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-100 text-stone-700">
             <Camera className="text-stone-700" size={26} strokeWidth={1.75} />
           </div>
@@ -193,48 +191,52 @@ export default function Photos() {
             Photos
           </h2>
 
-          <p className="mt-5 text-base font-light leading-7 text-stone-500">
-            We'd love to see our wedding through your eyes. Share your photos
-            and videos with us — no Dropbox account needed. Our official gallery
-            will be available after the wedding. Thank you! 🤍
+          <p lang="en" className="mt-5 text-base leading-7 text-stone-600">
+            Know my husband Karol’s surname? Then you can see the full gallery. 🙂
+            Enter his surname with a capital first letter and the rest lowercase.
+          </p>
+          <p lang="pl" className="mt-3 text-base leading-7 text-stone-600">
+            Wiesz, jak mój mąż Karol ma na nazwisko? To możesz zobaczyć pełną galerię. 🙂
+            Wpisz jego nazwisko, zaczynając wielką literą. Pozostałe litery wpisz małe.
           </p>
 
-          <div className="mt-8 flex w-full flex-col gap-4">
+          <div className="mx-auto mt-6 max-w-sm">
             <Button
-              variant="primary"
-              href={galleryUrl}
-              disabled={!galleryUrl}
+              href={wedding.photos.galleryUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              View gallery
+              Full gallery on Pixieset
             </Button>
-            <div
-              className={uploadUrl
-                ? "relative mt-3 rounded-full shadow-[0_0_20px_rgba(190,151,72,0.16)] [&>a]:border-[#b99a52] [&>a]:bg-[#fffaf0] [&>a]:hover:bg-[#fff4dc] [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-offset-4 [&>a]:focus-visible:outline-[#8b6825]"
-                : undefined}
-            >
-              {uploadUrl && (
-                <span className="pointer-events-none absolute -top-2.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#c5a660] bg-[#f9edcf] px-3 py-1 text-[10px] font-semibold leading-none tracking-[0.16em] text-[#75551e]">
-                  NOW OPEN
-                </span>
-              )}
-              <Button
-                variant="secondary"
-                href={uploadUrl}
-                disabled={!uploadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Upload photos
-              </Button>
-            </div>
           </div>
-
-          <p className="mx-auto mt-6 inline-flex rounded-full border border-stone-200 bg-white/70 px-4 py-2 text-xs font-medium text-stone-500">
-            {galleryUrl ? "Our wedding memories 🤍" : "Gallery available after the wedding"}
-          </p>
         </article>
+
+        <div className="mt-12 w-full" aria-labelledby="public-gallery-heading">
+          <h3 id="public-gallery-heading" className="font-serif text-3xl font-medium text-stone-900">
+            Public gallery <span lang="pl">· Galeria publiczna</span>
+          </h3>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            {publicPhotos.map((url, index) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open wedding photo ${index + 1} in a new tab`}
+                  className="group block aspect-square overflow-hidden rounded-2xl bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-700"
+                >
+                  <img
+                    src={url}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       {showFlash && (
         <div className="animate-photo-secret-flash pointer-events-none fixed inset-0 z-50 bg-white" />

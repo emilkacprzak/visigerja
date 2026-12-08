@@ -24,9 +24,7 @@ export const wedding = {
   },
 
   photos: {
-    galleryUrl: "",
-    uploadUrl: "https://www.dropbox.com/request/5g2bz9j92hikyumeuvcx",
-    isEnabled: true,
+    galleryUrl: "https://emilkarol.pixieset.com/visigerja/",
   },
 
   links: {
