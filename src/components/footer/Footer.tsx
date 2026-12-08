@@ -460,7 +460,7 @@ export default function Footer() {
           {coupleNames}
         </p>
         <p className="text-sm font-light" onClick={handleGoodbyeClick}>
-          See you in Copenhagen 🇩🇰
+          We said yes in Copenhagen 🇩🇰
         </p>
       </div>
       {showDanceOverlay && (
