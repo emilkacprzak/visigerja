@@ -13,8 +13,9 @@ import { requestSecretSelfie } from "../../lib/secretEasterEgg";
 import Button from "../Shared/Button";
 import Section from "../Shared/Section";
 
-const publicPhotos = Array.from({ length: 9 }, (_, index) =>
-  `${import.meta.env.BASE_URL}wedding-gallery/${String(index + 1).padStart(2, "0")}.jpg`,
+const publicPhotoIds = ["09", "08", "07", "06", "05", "04", "03", "02", "01"];
+const publicPhotos = publicPhotoIds.map(
+  (id) => `${import.meta.env.BASE_URL}wedding-gallery/${id}.jpg`,
 );
 
 const PHOTOS_EASTER_EGG_ID = "photos";
@@ -213,7 +214,7 @@ export default function Photos() {
 
         <div className="mt-12 w-full" aria-labelledby="public-gallery-heading">
           <h3 id="public-gallery-heading" className="font-serif text-3xl font-medium text-stone-900">
-            Public gallery <span lang="pl">· Galeria publiczna</span>
+            Public gallery
           </h3>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {publicPhotos.map((url, index) => (
