@@ -192,11 +192,11 @@ export default function Photos() {
           </h2>
 
           <p lang="en" className="mt-5 text-base leading-7 text-stone-600">
-            Know my husband Karol’s surname? Then you can see the full gallery. 🙂
+            Know my husband’s surname? Then you can see the full gallery. 🙂
             Enter his surname with a capital first letter and the rest lowercase.
           </p>
           <p lang="pl" className="mt-3 text-base leading-7 text-stone-600">
-            Wiesz, jak mój mąż Karol ma na nazwisko? To możesz zobaczyć pełną galerię. 🙂
+            Wiesz, jak mój mąż ma na nazwisko? To możesz zobaczyć pełną galerię. 🙂
             Wpisz jego nazwisko, zaczynając wielką literą. Pozostałe litery wpisz małe.
           </p>
 
